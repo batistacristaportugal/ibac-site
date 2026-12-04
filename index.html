@@ -413,6 +413,15 @@ section[id],main[id]{scroll-margin-top:92px}
 .relogio span{display:block;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:5px}
 .contagem .passou{font-family:Archivo,sans-serif;font-size:1.4rem;letter-spacing:-.02em;color:var(--acento-texto)}
 .cartaz .acoes{margin-top:0}
+.cartaz .notas{margin:clamp(22px,2.6vw,32px) 0 0;padding:clamp(20px,2.4vw,28px) 0 0;
+  border-top:1px solid rgba(255,255,255,.16)}
+.cartaz .notas-titulo{color:rgba(255,255,255,.55);font-size:.72rem;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;margin-bottom:clamp(16px,1.8vw,24px)}
+.cartaz .notas ul{list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:clamp(16px,2vw,28px)}
+.cartaz .notas li{display:flex;flex-direction:column;gap:6px}
+.cartaz .notas b{color:var(--acento-texto);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.cartaz .notas span{color:rgba(255,255,255,.76);font-size:.92rem;line-height:1.45}
 
 /* --- galeria "Como foi" --- */
 .momentos{padding-top:clamp(56px,7vw,110px)}
@@ -749,7 +758,7 @@ section[id],main[id]{scroll-margin-top:92px}
           <div class="cartaz-baixo">
             <div class="cartaz-info">
               <ul class="datas">
-                <li><b>Sexta, 11 de dezembro</b><span>20h00 · 2 horas</span></li>
+                <li><b>Sexta, 11 de dezembro</b><span>20h00 às 22h30</span></li>
                 <li><b>Entrada</b><span>15 € + 1 kg de alimento</span></li>
                 <li><b>Rua da Bela Vista 25, Armazém 3</b><span>Agualva-Cacém</span></li>
               </ul>
@@ -766,6 +775,18 @@ section[id],main[id]{scroll-margin-top:92px}
                 <div><b data-min>--</b><span>min</span></div>
               </div>
             </aside>
+          </div>
+          <div class="notas">
+            <p class="notas-titulo">Informações importantes</p>
+            <ul>
+              <li><b>Horário</b><span>Das 20h00 às 22h30</span></li>
+              <li><b>Check-in</b><span>À entrada, com o contacto telefónico ou o email</span></li>
+              <li><b>Acomodação</b><span>Lugares sentados para todos os participantes</span></li>
+              <li><b>Instalações</b><span>WC masculino e feminino</span></li>
+              <li><b>Acessibilidade</b><span>Espaço acessível a pessoas com mobilidade reduzida, com WC adaptado</span></li>
+              <li><b>Alimentação</b><span>Venda de pizzas, salgados, água e refrigerantes no local</span></li>
+              <li><b>Estacionamento</b><span>Parque do Lidl ao lado, gratuito e aberto 24 horas</span></li>
+            </ul>
           </div>
         </article>
 
