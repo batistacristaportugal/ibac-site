@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ibacportugal.pt/sitemap.xml
+Sitemap: {{site_url}}/sitemap.xml
