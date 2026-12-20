@@ -1,9 +1,6 @@
 # Site da IBAC · Igreja Batista Cristã Portugal
 
-Site estático. Sem framework, sem dependências no navegador. Duas páginas:
-
-- `/` · a página da igreja
-- `/workshopaposan` · página do Workshop do Alexandre Aposan, para o tráfego pago
+Site estático. Sem framework, sem dependências no navegador. Uma página, a da igreja. A do Workshop do Alexandre Aposan saiu depois do evento e o endereço `/workshopaposan` vai para a página da igreja.
 
 ## Como trabalhar
 
@@ -39,6 +36,6 @@ Framework preset `None`, build command vazio, output directory `deploy`. Deploy 
 
 ## Por preencher
 
-O email oficial e três linhas da agenda. Vivem no dicionário `DADOS`, no topo do `build_prod.py`, e o build avisa enquanto estiverem por preencher.
+O email oficial e duas linhas da agenda. Vivem no dicionário `DADOS`, no topo do `build_prod.py`, e o build avisa enquanto estiverem por preencher.
 
 Contexto completo do projeto: `CLAUDE.md`.

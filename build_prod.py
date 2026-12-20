@@ -44,8 +44,11 @@ DADOS = {
     'whatsapp':   whatsapp(),
     'wa_geral':    whatsapp('Olá! Vim pelo site da IBAC e gostava de falar convosco.'),
     'wa_visita':   whatsapp('Olá! Vim pelo site da IBAC e queria visitar a igreja num domingo.'),
-    'wa_servir':   whatsapp('Olá! Vim pelo site e gostava de servir num ministério da IBAC.'),
+    'wa_servir':   whatsapp('Olá! Vim pelo site e gostava de servir num departamento da IBAC.'),
     'wa_lider':    whatsapp('Olá! Vim pelo site e gostava de falar com um líder da IBAC.'),
+    'wa_casais':   whatsapp('Olá! Vim pelo site da IBAC e queria inscrever-me no curso para casais.'),
+    'wa_teologia': whatsapp('Olá! Vim pelo site da IBAC e queria inscrever-me no curso de teologia.'),
+    'wa_secretaria': whatsapp('Olá! Vim pelo site da IBAC e queria falar com a secretaria.'),
     # um por evento
     # bilhetes do workshop do Aposan: link de pagamento do Stripe
     'bilhete_aposan': 'https://buy.stripe.com/6oU9ATcMo2IG7Sw27sf3a03',
@@ -64,15 +67,16 @@ DADOS = {
 # A folha de estilo vive num ficheiro so, para as duas paginas nunca divergirem.
 PARCIAIS = {
     'estilo': 'estilo.css',
+    'simbolo': 'simbolo.svg',               # simbolo oficial, na cor do texto
 }
 
 PAGINAS = [
     ('index_template.html', 'index.html'),
-    # pagina do workshop, para o trafego pago: ibacportugal.pt/workshopaposan
-    ('workshop_template.html', os.path.join('workshopaposan', 'index.html')),
+    # a pagina do workshop do Aposan saiu a 20 dez 2026, depois do evento.
+    # O endereco /workshopaposan vai para a pagina da igreja (ficheiro _redirects).
 ]
 
-FICHEIROS_RAIZ = ['robots.txt', 'sitemap.xml']
+FICHEIROS_RAIZ = ['robots.txt', 'sitemap.xml', '_redirects']
 
 ASSET_RE = re.compile(r"assets/[A-Za-z0-9_\-/.]+\.(?:jpg|jpeg|png|webp|svg|mp4|ico|woff2?)")
 TOKEN_RE = re.compile(r"\{\{([a-z_]+)\}\}")

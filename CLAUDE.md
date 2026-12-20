@@ -5,7 +5,9 @@ Documento de contexto do site da IBAC. Serve de memória do projeto para quem co
 ## 1. Marca e regras
 
 - Igreja: IBAC · Igreja Batista Cristã Portugal. Rua da Bela Vista 25, Armazém 3, 2735-184 Agualva-Cacém, concelho de Sintra.
-- Culto da Família: domingo às 18h30. Ceia do Senhor: primeiro domingo de cada mês, durante o culto.
+- Cultos de domingo: 10h00 (Culto da manhã) e 18h30 (Culto da Família). Durante a semana: Tempo de Maria à quarta às 7h30, IBAC House à quarta às 20h00 e oração ao sábado às 6h00. Os horários são os da app da igreja.
+- Diz-se sempre "departamento", nunca "ministério". A antiga Casa de Lídia chama-se Tempo de Maria.
+- Ceia do Senhor: primeiro domingo de cada mês, durante o culto.
 - Lema: Amar, Pertencer e Partilhar. É o título do heroi da página.
 - Logótipo: a palavra IBAC em maiúsculas e negrito, com "Igreja Batista Cristã Portugal" por baixo em caixa normal e peso regular.
 - Redes: Instagram, YouTube e Facebook em @ibacportugal. Linktree em linktr.ee/igrejabatistacristaportugal.
@@ -30,7 +32,7 @@ Documento de contexto do site da IBAC. Serve de memória do projeto para quem co
 
 ## 3. Stack e ficheiros
 
-- Site estático, sem dependências nem framework. Duas páginas.
+- Site estático, sem dependências nem framework. Uma página (a do workshop saiu a 20 de dezembro de 2026).
 - `index_template.html`: a página da igreja, com tokens `{{...}}`.
 - `workshop_template.html`: a página do workshop do Aposan, para o tráfego pago. Sai em `deploy/workshopaposan/index.html`, ou seja `ibacportugal.pt/workshopaposan`. Ver a secção 7.
 - `estilo.css`: a folha de estilo das duas páginas. Não é servida: o `build_prod.py` injecta-a no token `{{estilo}}` de cada template. Uma página nova herda o sistema visual inteiro sem copiar nada.
@@ -76,7 +78,9 @@ O topo da página é um vídeo em fundo, com o texto por cima. O original é `V�
 
 ## 6. Secção dos próximos eventos
 
-Um só bloco escuro, `#eventos`, com vários cartazes no mesmo palco e separadores por cima. Hoje tem um:
+**Retirada a 20 de dezembro de 2026**, por não haver eventos marcados. Para a repor, ir buscar o bloco `#eventos` do `index_template.html` ao commit `e3ba9b4`. O CSS e o JavaScript continuam no sítio. A página `/workshopaposan` (secção 7) também saiu e o endereço vai para a página da igreja, pelo `_redirects`.
+
+Era um só bloco escuro, `#eventos`, com vários cartazes no mesmo palco e separadores por cima. O último foi:
 
 | Artigo | Evento | Quando | Tema |
 | --- | --- | --- | --- |
@@ -144,7 +148,7 @@ Estão todos no topo do `build_prod.py`, no dicionário `DADOS`. O build avisa n
 
 - `email`: `geral@ibacportugal.pt` é suposição, falta o email oficial.
 - O WhatsApp usa o número do MBWAY, +351 926 615 020, por suposição minha. Confirmar que é mesmo o número de contacto da igreja.
-- Na agenda ficam três linhas marcadas "Por confirmar": Casa de Lídia, Tenda de Davi e IBACanos. Falta saber o que são e quando acontecem.
+- Na agenda ficam duas linhas marcadas "Por confirmar": Tenda de Davi e IBACanos. Falta saber o que são e quando acontecem.
 
 Já preenchidos: `maps` (link curto do Google Maps), `mbway`, `iban` e o WhatsApp.
 
@@ -168,5 +172,11 @@ Já preenchidos: `maps` (link curto do Google Maps), `mbway`, `iban` e o WhatsAp
    aviso de cookies, por causa do RGPD. Os botões de compra já estão marcados com
    `data-compra`, por isso é uma linha a ligar o evento de clique.
 4. Formulário de contacto e pedido de oração, com uma Cloudflare Pages Function, como no site da CreativeSete.
-5. Separar em várias páginas quando houver conteúdo: Sobre, Ministérios, Agenda, Área de obreiros com o Estatuto.
-6. Substituir a marca provisória em `assets/marca-provisoria.svg` e o SVG dentro da página pelo logótipo oficial em vetor.
+5. Separar em várias páginas quando houver conteúdo: Sobre, Departamentos, Agenda, Área de obreiros com o Estatuto.
+
+## 12. Símbolo e departamentos (20 de dezembro de 2026)
+
+- Símbolo oficial em `simbolo.svg`, entra nas páginas pelo token `{{simbolo}}` e toma a cor do texto: preto na barra clara, branco sobre o vídeo e no rodapé. Dá uma volta completa ao passar o cursor, para acabar direito.
+- Depois de um ponto médio, o texto começa por maiúscula: "10h00 · Em direto".
+- Os departamentos passam sozinhos, quatro à vista no computador, um completo no telemóvel (dois no tablet), em ciclo e com setas. Usam o nome real do departamento, sem parênteses: IBAC Music, IBAC Kids, IBAC Jovem, Tempo de Maria (mulheres), Tenda de Davi (homens), Púlpitos, MOOV, Mídia e Marketing. Os cartões são quadrados e todos têm o nome à mesma altura e a mensagem por baixo.
+- No site não se escreve FAESP nem Lar Feliz: diz-se "curso de teologia" e "curso para casais". Intercessão e recepção fazem parte do MOOV.
