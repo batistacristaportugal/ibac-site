@@ -137,7 +137,7 @@ A secção `#momentos` mostra o que já aconteceu, numa tira de fotografias que 
 
 - Todas as fotografias têm a mesma altura e cada uma guarda o seu formato, por isso retratos e paisagens convivem na mesma fila sem cortes.
 - A tira sai da margem do texto e encosta ao bordo direito do ecrã, para se perceber que continua.
-- Anda com as setas redondas, com o dedo, arrastando com o rato ou com as setas do teclado quando tem o foco. A seta esquerda apaga-se no início e a direita no fim.
+- Passa sozinha, uma fotografia de cada vez e em ciclo, e para com o rato em cima ou ao mexer-lhe. Também anda com as setas redondas, com o dedo, arrastando com o rato ou com as setas do teclado quando tem o foco.
 - Cada fotografia tem legenda visível e um texto alternativo próprio, escritos na receita do `preparar_momentos.py`.
 
 Para mostrar outro evento: trocar a constante `ORIGEM` e a lista `FOTOS` no `preparar_momentos.py`, correr o script, e actualizar na secção o título, o texto e a lista de figuras.

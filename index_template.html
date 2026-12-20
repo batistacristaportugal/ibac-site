@@ -102,10 +102,10 @@
         <span class="mask"><i style="animation-delay:.22s">pertencer</i></span>
         <span class="mask"><i style="animation-delay:.32s">e <em>partilhar</em>.</i></span>
       </h1>
-      <p class="lede entra" style="animation-delay:.46s">Somos a IBAC, uma igreja batista em Agualva-Cacém. Reunimo-nos todos os domingos às 10h00 e às 18h30, na Rua da Bela Vista, e há sempre um lugar guardado para si.</p>
+      <p class="lede entra" style="animation-delay:.46s">Somos a IBAC, uma igreja batista em Agualva-Cacém. Reunimo-nos todos os domingos às 10h00 e às 18h30, na Rua da Bela Vista 25, e há sempre um lugar guardado para si.</p>
       <div class="acoes entra" style="animation-delay:.54s">
         <a class="btn btn-branco" href="{{maps}}" target="_blank" rel="noopener"><span>Como chegar</span><span class="seta" aria-hidden="true">→</span></a>
-        <a class="btn btn-fantasma" href="#novo"><span>É a minha primeira vez</span></a>
+        <a class="btn btn-fantasma" href="#novo"><span>Sou visitante</span></a>
       </div>
     </div>
   </section>
@@ -479,6 +479,8 @@
 
 </main>
 
+<button class="subir" id="subir" type="button" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
 <footer class="rodape">
   <div class="wrap">
     <div class="rodape-topo">
@@ -569,6 +571,14 @@
   };
   aoRolar(); window.addEventListener('scroll', aoRolar, {passive:true});
   window.addEventListener('resize', aoRolar);
+
+  /* seta para voltar ao topo, so no telemovel */
+  var subir = document.getElementById('subir');
+  var verSubir = function(){ subir.classList.toggle('a-vista', window.scrollY > 700); };
+  verSubir(); window.addEventListener('scroll', verSubir, {passive:true});
+  subir.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  });
 
   /* menu movel */
   botao.addEventListener('click', function(){
@@ -781,52 +791,12 @@
   }
 
   /* tira de fotografias: setas, arrastar com o rato e deslizar com o dedo */
-  var tira = document.getElementById('tira');
-  if(tira){
-    var setasTira = Array.prototype.slice.call(document.querySelectorAll('[data-passo]'));
-    var passoTira = function(){
-      var f = tira.querySelector('figure');
-      return (f ? f.getBoundingClientRect().width : 320) + 14;
-    };
-    var actualizarSetas = function(){
-      var fim = tira.scrollWidth - tira.clientWidth - 4;
-      setasTira.forEach(function(b){
-        b.disabled = (+b.getAttribute('data-passo') < 0) ? tira.scrollLeft <= 4 : tira.scrollLeft >= fim;
-      });
-    };
-    setasTira.forEach(function(b){
-      b.addEventListener('click', function(){
-        tira.scrollBy({left: (+b.getAttribute('data-passo')) * passoTira(), behavior: suave ? 'auto' : 'smooth'});
-      });
-    });
-    tira.addEventListener('scroll', actualizarSetas, {passive:true});
-    window.addEventListener('resize', actualizarSetas);
-    setTimeout(actualizarSetas, 300);
-
-    var aArrastar = false, xInicio = 0, scrollInicio = 0;
-    tira.addEventListener('pointerdown', function(e){
-      if(e.pointerType === 'touch') return;          /* no telemovel ja desliza sozinho */
-      aArrastar = true; xInicio = e.clientX; scrollInicio = tira.scrollLeft;
-      tira.classList.add('a-arrastar');
-      if(tira.setPointerCapture){ tira.setPointerCapture(e.pointerId); }
-    });
-    tira.addEventListener('pointermove', function(e){
-      if(!aArrastar) return;
-      tira.scrollLeft = scrollInicio - (e.clientX - xInicio);
-    });
-    var largarTira = function(){ aArrastar = false; tira.classList.remove('a-arrastar'); actualizarSetas(); };
-    tira.addEventListener('pointerup', largarTira);
-    tira.addEventListener('pointercancel', largarTira);
-    tira.addEventListener('dragstart', function(e){ e.preventDefault(); });
-  }
-
-  /* ================= DEPARTAMENTOS =================
-     Anda sozinho, um cartao de cada vez. Ha tres copias da lista e trabalha-se
-     sempre na do meio: ao chegar a ponta salta uma lista inteira, sem se notar. */
-  var deps = document.getElementById('deps');
-  if(deps){
-    var faixa = deps.querySelector('.deps-faixa');
-    var originais = Array.prototype.slice.call(faixa.children);
+  /* ================= TIRAS EM CICLO =================
+     As fotografias do "Como foi" e os departamentos andam sozinhos, um de cada vez.
+     Ha tres copias da lista e trabalha-se sempre na do meio: ao chegar a ponta
+     salta uma lista inteira, sem se notar. */
+  var ciclo = function(caixa, faixa, botoes, espera){
+    var originais = Array.prototype.slice.call(faixa.children), n = originais.length;
     [0, 1].forEach(function(lado){
       var grupo = document.createDocumentFragment();
       originais.forEach(function(el){
@@ -837,74 +807,108 @@
       });
       if(lado){ faixa.appendChild(grupo); } else { faixa.insertBefore(grupo, faixa.firstChild); }
     });
-    var todos = faixa.children, nDeps = originais.length;
-    var passoDep = function(){ return todos[1].offsetLeft - todos[0].offsetLeft; };
-    var lista = function(){ return passoDep() * nDeps; };
-    var aAndar = 0, parado = {}, descanso = 0, larguraDeps = 0;
+    var todos = faixa.children;
+    var posicao = function(i){ return todos[i].offsetLeft - todos[0].offsetLeft; };
+    var aAndar = 0, parado = {}, descanso = 0, largura = 0;
+    var descansar = function(){ descanso = Date.now() + 8000; };
     var centrar = function(){
-      var l = lista();
-      if(!l || aAndar) return;
-      if(deps.scrollLeft < l - 2){ deps.scrollLeft += l; }
-      else if(deps.scrollLeft >= 2 * l - 2){ deps.scrollLeft -= l; }
+      var l = posicao(n);
+      if(!l || aAndar || parado.arrasto) return;
+      if(caixa.scrollLeft < l - 2){ caixa.scrollLeft += l; }
+      else if(caixa.scrollLeft >= 2 * l - 2){ caixa.scrollLeft -= l; }
     };
     var andar = function(quantos){
       if(aAndar) return;
       centrar();
-      var de = deps.scrollLeft, p = passoDep();
-      var ate = (Math.round(de / p) + quantos) * p;
-      if(suave){ deps.scrollLeft = ate; centrar(); return; }
+      var de = caixa.scrollLeft, perto = 0;
+      for(var i = 1; i < todos.length; i++){
+        if(Math.abs(posicao(i) - de) < Math.abs(posicao(perto) - de)){ perto = i; }
+      }
+      var ate = posicao(Math.max(0, Math.min(todos.length - 1, perto + quantos)));
+      if(suave){ caixa.scrollLeft = ate; centrar(); return; }
       var t0 = 0;
-      deps.classList.add('a-andar');
+      caixa.classList.add('a-andar');
       var quadro = function(t){
         if(!t0){ t0 = t; }
         var k = Math.min((t - t0) / 900, 1);
-        deps.scrollLeft = de + (ate - de) * (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+        caixa.scrollLeft = de + (ate - de) * (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
         if(k < 1){ aAndar = requestAnimationFrame(quadro); return; }
-        aAndar = 0; centrar(); deps.classList.remove('a-andar');
+        aAndar = 0; centrar(); caixa.classList.remove('a-andar');
       };
       aAndar = requestAnimationFrame(quadro);
     };
     var largarAnimacao = function(){
-      if(aAndar){ cancelAnimationFrame(aAndar); aAndar = 0; deps.classList.remove('a-andar'); }
+      if(aAndar){ cancelAnimationFrame(aAndar); aAndar = 0; caixa.classList.remove('a-andar'); }
     };
-    var acertarDeps = function(){
-      if(deps.clientWidth === larguraDeps) return;
-      larguraDeps = deps.clientWidth;
-      largarAnimacao(); deps.scrollLeft = lista();
+    var acertar = function(){
+      if(caixa.clientWidth === largura) return;
+      largura = caixa.clientWidth;
+      largarAnimacao(); caixa.scrollLeft = posicao(n);
     };
-    acertarDeps();
-    window.addEventListener('resize', acertarDeps);
+    acertar();
+    window.addEventListener('resize', acertar);
 
     var assentar = 0;
-    deps.addEventListener('scroll', function(){
+    caixa.addEventListener('scroll', function(){
       clearTimeout(assentar); assentar = setTimeout(centrar, 160);
     }, {passive:true});
-
-    Array.prototype.forEach.call(document.querySelectorAll('[data-dep]'), function(b){
+    Array.prototype.forEach.call(botoes, function(b){
       b.addEventListener('click', function(){
-        descanso = Date.now() + 8000;
-        andar(+b.getAttribute('data-dep'));
+        descansar();
+        andar(+(b.getAttribute('data-passo') || b.getAttribute('data-dep')));
       });
     });
 
-    /* para enquanto alguem le, toca ou navega com o teclado */
-    deps.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse'){ parado.rato = true; } });
-    deps.addEventListener('pointerleave', function(){ parado.rato = false; });
-    deps.addEventListener('focusin', function(){ parado.foco = deps.matches(':focus-within') && !!deps.querySelector(':focus-visible') || deps.matches(':focus-visible'); });
-    deps.addEventListener('focusout', function(){ parado.foco = false; });
-    deps.addEventListener('touchstart', function(){ largarAnimacao(); descanso = Date.now() + 8000; }, {passive:true});
-    deps.addEventListener('wheel', function(e){ if(Math.abs(e.deltaX) > Math.abs(e.deltaY)){ largarAnimacao(); descanso = Date.now() + 8000; } }, {passive:true});
+    /* para enquanto alguem le, toca, arrasta ou navega com o teclado */
+    caixa.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse'){ parado.rato = true; } });
+    caixa.addEventListener('pointerleave', function(){ parado.rato = false; });
+    caixa.addEventListener('focusin', function(){ parado.foco = caixa.matches(':focus-visible') || !!caixa.querySelector(':focus-visible'); });
+    caixa.addEventListener('focusout', function(){ parado.foco = false; });
+    caixa.addEventListener('touchstart', function(){ largarAnimacao(); descansar(); }, {passive:true});
+    caixa.addEventListener('wheel', function(e){ if(Math.abs(e.deltaX) > Math.abs(e.deltaY)){ largarAnimacao(); descansar(); } }, {passive:true});
+    caixa.addEventListener('keydown', function(e){ if(e.key === 'ArrowLeft' || e.key === 'ArrowRight'){ largarAnimacao(); } });
     if('IntersectionObserver' in window){
       parado.fora = true;
-      new IntersectionObserver(function(e){ parado.fora = !e[0].isIntersecting; }, {threshold:.3}).observe(deps);
+      new IntersectionObserver(function(e){ parado.fora = !e[e.length - 1].isIntersecting; }, {threshold:.3}).observe(caixa);
     }
     if(!suave){
       setInterval(function(){
-        if(document.hidden || parado.rato || parado.foco || parado.fora || Date.now() < descanso) return;
+        if(document.hidden || parado.rato || parado.foco || parado.fora || parado.arrasto || Date.now() < descanso) return;
         andar(1);
-      }, 4000);
+      }, espera);
     }
+    return {
+      pegar: function(){ largarAnimacao(); parado.arrasto = true; },
+      largar: function(){ parado.arrasto = false; descansar(); centrar(); }
+    };
+  };
+
+  var tira = document.getElementById('tira');
+  if(tira){
+    var cicloTira = ciclo(tira, tira, document.querySelectorAll('[data-passo]'), 4000);
+    var aArrastar = false, xInicio = 0, scrollInicio = 0;
+    tira.addEventListener('pointerdown', function(e){
+      if(e.pointerType === 'touch') return;          /* no telemovel ja desliza sozinho */
+      cicloTira.pegar();
+      aArrastar = true; xInicio = e.clientX; scrollInicio = tira.scrollLeft;
+      tira.classList.add('a-arrastar');
+      if(tira.setPointerCapture){ tira.setPointerCapture(e.pointerId); }
+    });
+    tira.addEventListener('pointermove', function(e){
+      if(!aArrastar) return;
+      tira.scrollLeft = scrollInicio - (e.clientX - xInicio);
+    });
+    var largarTira = function(){
+      if(!aArrastar) return;
+      aArrastar = false; tira.classList.remove('a-arrastar'); cicloTira.largar();
+    };
+    tira.addEventListener('pointerup', largarTira);
+    tira.addEventListener('pointercancel', largarTira);
+    tira.addEventListener('dragstart', function(e){ e.preventDefault(); });
   }
+
+  var deps = document.getElementById('deps');
+  if(deps){ ciclo(deps, deps.querySelector('.deps-faixa'), document.querySelectorAll('[data-dep]'), 4000); }
 
   /* titulos, subtitulos e paragrafos entram todos com o mesmo gesto */
   var paraRevelar = 'main h2, main .rotulo, main .lede, main .citacao, main .corpo > p, main .cartaz-lede, main .linhas, main .redes, main .compromissos li';
