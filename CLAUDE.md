@@ -180,3 +180,5 @@ Já preenchidos: `maps` (link curto do Google Maps), `mbway`, `iban` e o WhatsAp
 - Depois de um ponto médio, o texto começa por maiúscula: "10h00 · Em direto".
 - Os departamentos passam sozinhos, quatro à vista no computador, um completo no telemóvel (dois no tablet), em ciclo e com setas. Usam o nome real do departamento, sem parênteses: IBAC Music, IBAC Kids, IBAC Jovem, Tempo de Maria (mulheres), Tenda de Davi (homens), Púlpitos, MOOV, Mídia e Marketing. Os cartões são quadrados no computador e retangulares, todos iguais, no telemóvel. Todos têm o nome à mesma altura e a mensagem por baixo.
 - No site não se escreve FAESP nem Lar Feliz: diz-se "curso de teologia" e "curso para casais". Intercessão e recepção fazem parte do MOOV.
+- Textos em português de Portugal, com a ortografia atual: receção, formação (nunca "treinamento"), "participar em". Mídia e Marketing é o nome do departamento e fica assim.
+- Ao clicar no menu, o título de cada secção para sempre a 112px do topo (`irPara`, no JavaScript).

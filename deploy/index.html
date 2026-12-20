@@ -85,7 +85,9 @@ img,svg{max-width:100%;display:block}
 a{color:inherit}
 h1,h2,h3,h4{margin:0;font-family:Archivo,Manrope,sans-serif;font-weight:500;line-height:.98;letter-spacing:-.02em;text-transform:uppercase}
 p{margin:0}
-section[id],main[id]{scroll-margin-top:92px}
+section[id],main[id]{scroll-margin-top:112px}
+#igreja,#agenda,#contactos{scroll-margin-top:calc(112px - var(--passo))}   /* estas tem espaco por cima do titulo */
+[tabindex="-1"]:focus{outline:none}
 .wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
 .saltar{position:absolute;left:-9999px;top:0;background:var(--tinta);color:#fff;padding:12px 18px;border-radius:0 0 var(--r-s) 0;z-index:99}
 .saltar:focus{left:0}
@@ -181,7 +183,7 @@ section[id],main[id]{scroll-margin-top:92px}
 .menu-movel{display:none;border-top:1px solid var(--linha);background:var(--areia)}
 .aberto .menu-movel{display:block}
 .menu-movel a{display:block;padding:15px 0;text-decoration:none;font-weight:600;border-bottom:1px solid var(--linha)}
-.menu-movel .btn{margin:18px 0 24px;width:100%;justify-content:center}
+.menu-movel .btn{display:flex;margin:18px 0 24px;padding:15px 20px;width:100%;justify-content:center;text-align:center;border-bottom:0}
 
 /* --- heroi --- */
 .heroi{position:relative;isolation:isolate;overflow:hidden;color:#fff;margin-top:-76px;
@@ -842,7 +844,7 @@ section[id],main[id]{scroll-margin-top:92px}
               <h3>Quando chegar</h3>
               <span class="mais" aria-hidden="true"></span>
             </button>
-            <div class="painel" id="p1"><div><p>Há culto às 10h00 e às 18h30. Chegue uns minutos antes. Alguém da equipa de recepção recebe-o à porta e ajuda a encontrar lugar. Não há traje próprio, não é preciso conhecer ninguém e ninguém vai pedir-lhe para se apresentar em público.</p></div></div>
+            <div class="painel" id="p1"><div><p>Há culto às 10h00 e às 18h30. Chegue uns minutos antes. Alguém da equipa de receção recebe-o à porta e ajuda a encontrar lugar. Não há traje próprio, não é preciso conhecer ninguém e ninguém lhe vai pedir para se apresentar em público.</p></div></div>
           </div>
           <div class="passo">
             <button type="button" aria-expanded="false" aria-controls="p2">
@@ -895,14 +897,14 @@ section[id],main[id]{scroll-margin-top:92px}
           <article class="min"><span class="selo" aria-hidden="true">JV</span><h3>IBAC Jovem</h3><p>Uma geração que descobre Cristo e aprende a servir cedo.</p></article>
           <article class="min"><span class="selo" aria-hidden="true">TM</span><h3>Tempo de Maria</h3><p>O departamento das mulheres. Crescer juntas na Palavra, na oração e na comunhão.</p></article>
           <article class="min"><span class="selo" aria-hidden="true">TD</span><h3>Tenda de Davi</h3><p>O departamento dos homens. Crescer juntos na Palavra, na oração e na comunhão.</p></article>
-          <article class="min"><span class="selo" aria-hidden="true">CS</span><h3>Casais</h3><p>Cuidar dos casamentos e das famílias. Temos curso para casais, e não precisa de ser membro.</p><a class="min-acao" href="https://wa.me/351926615020?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20IBAC%20e%20queria%20inscrever-me%20no%20curso%20para%20casais." target="_blank" rel="noopener">Inscrever-se no curso <span aria-hidden="true">→</span></a></article>
-          <article class="min"><span class="selo" aria-hidden="true">TE</span><h3>Teologia</h3><p>Conhecer melhor a Bíblia. Temos curso de teologia, e não precisa de ser membro.</p><a class="min-acao" href="https://wa.me/351926615020?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20IBAC%20e%20queria%20inscrever-me%20no%20curso%20de%20teologia." target="_blank" rel="noopener">Inscrever-se no curso <span aria-hidden="true">→</span></a></article>
+          <article class="min"><span class="selo" aria-hidden="true">CS</span><h3>Casais</h3><p>Cuidar dos casamentos e das famílias. Temos um curso para casais e não precisa de ser membro.</p><a class="min-acao" href="https://wa.me/351926615020?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20IBAC%20e%20queria%20inscrever-me%20no%20curso%20para%20casais." target="_blank" rel="noopener">Inscrever-se no curso <span aria-hidden="true">→</span></a></article>
+          <article class="min"><span class="selo" aria-hidden="true">TE</span><h3>Teologia</h3><p>Conhecer melhor a Bíblia. Temos um curso de teologia e não precisa de ser membro.</p><a class="min-acao" href="https://wa.me/351926615020?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20IBAC%20e%20queria%20inscrever-me%20no%20curso%20de%20teologia." target="_blank" rel="noopener">Inscrever-se no curso <span aria-hidden="true">→</span></a></article>
           <article class="min"><span class="selo" aria-hidden="true">PU</span><h3>Púlpitos</h3><p>As nossas missões. Pregar o evangelho fora das quatro paredes.</p></article>
           <article class="min"><span class="selo" aria-hidden="true">AS</span><h3>Ação Social</h3><p>Servir quem precisa, com mãos abertas e com dignidade.</p></article>
           <article class="min"><span class="selo" aria-hidden="true">MO</span><h3>MOOV</h3><p>Receber quem chega, interceder e zelar pelo espaço e pela ordem.</p></article>
           <article class="min"><span class="selo" aria-hidden="true">MD</span><h3>Mídia e Marketing</h3><p>Contar o que Deus faz e levar a mensagem mais longe.</p></article>
           <article class="min"><span class="selo" aria-hidden="true">PT</span><h3>Pastoral</h3><p>Acompanhar, aconselhar e cuidar da vida espiritual da igreja.</p></article>
-          <article class="min"><span class="selo" aria-hidden="true">SC</span><h3>Secretaria</h3><p>Fale connosco para qualquer questão, como os cursos e as inscrições.</p><a class="min-acao" href="https://wa.me/351926615020?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20IBAC%20e%20queria%20falar%20com%20a%20secretaria." target="_blank" rel="noopener">Falar com a secretaria <span aria-hidden="true">→</span></a></article>
+          <article class="min"><span class="selo" aria-hidden="true">SC</span><h3>Secretaria</h3><p>Fale connosco sobre qualquer questão, como os cursos e as inscrições.</p><a class="min-acao" href="https://wa.me/351926615020?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20IBAC%20e%20queria%20falar%20com%20a%20secretaria." target="_blank" rel="noopener">Falar com a secretaria <span aria-hidden="true">→</span></a></article>
         </div>
       </div>
     </div>
@@ -918,10 +920,10 @@ section[id],main[id]{scroll-margin-top:92px}
         <p class="lede">Servir na igreja é mais do que ocupar uma função ou cumprir uma escala. É uma decisão livre, motivada pelo amor a Cristo, de honrar a Deus e cuidar de pessoas.</p>
         <blockquote class="citacao clara"><p>Servi ao Senhor com alegria.</p><cite>Salmos 100:2</cite></blockquote>
         <ul class="compromissos">
-          <li>Participar da vida da igreja, e não apenas nos dias de escala.</li>
+          <li>Participar na vida da igreja, e não apenas nos dias de escala.</li>
           <li>Chegar a horas e preparado, com a antecedência combinada.</li>
           <li>Comunicar indisponibilidades antes de a escala ser feita.</li>
-          <li>Participar dos ensaios, treinamentos e preparação.</li>
+          <li>Participar nos ensaios, nas formações e na preparação.</li>
           <li>Servir com amor, alegria, humildade e excelência.</li>
           <li>Preservar a unidade da casa e resolver conflitos de forma bíblica.</li>
         </ul>
@@ -982,7 +984,7 @@ section[id],main[id]{scroll-margin-top:92px}
       <p class="lede revelar" style="margin-top:22px">Tudo o que entra sustenta a missão, o espaço e o cuidado com as pessoas. Cada contribuição é dada com alegria, livremente e sem constrangimento.</p>
       <div class="dizimos-grid">
         <article class="dado revelar">
-          <p class="rotulo">MBWAY</p>
+          <p class="rotulo">MB WAY</p>
           <p class="valor" data-copiar="+351 926 615 020">+351 926 615 020</p>
           <button class="copiar" type="button">Copiar número</button>
         </article>
@@ -1137,12 +1139,61 @@ section[id],main[id]{scroll-margin-top:92px}
   aoRolar(); window.addEventListener('scroll', aoRolar, {passive:true});
   window.addEventListener('resize', aoRolar);
 
+  /* ================= DESCER ATE UMA SECCAO =================
+     O titulo de cada seccao para sempre a mesma distancia da barra. O destino e
+     medido a cada passo, por isso chega certo mesmo que a pagina mude de altura
+     pelo caminho (menu do telemovel a fechar, imagens a carregar). */
+  var FOLGA_TITULO = 112;                          /* 76 da barra + 36 de respiro */
+  var semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var viagem = 0;
+  var pararViagem = function(){ if(viagem){ cancelAnimationFrame(viagem); viagem = 0; } };
+  var destinoDe = function(alvo){
+    if(alvo.id === 'inicio') return 0;
+    var y = alvo.getBoundingClientRect().top + window.scrollY + parseFloat(getComputedStyle(alvo).paddingTop) - FOLGA_TITULO;
+    return Math.max(0, Math.min(y, document.documentElement.scrollHeight - window.innerHeight));
+  };
+  var irPara = function(alvo){
+    pararViagem();
+    var de = window.scrollY, t0 = 0;
+    var pousar = function(y){ window.scrollTo({top:y, behavior:'instant'}); };
+    if(semMovimento.matches){ pousar(destinoDe(alvo)); return; }
+    var quadro = function(t){
+      if(!t0){ t0 = t; }
+      var k = Math.min((t - t0) / 900, 1);
+      pousar(de + (destinoDe(alvo) - de) * (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2));
+      viagem = k < 1 ? requestAnimationFrame(quadro) : 0;
+    };
+    viagem = requestAnimationFrame(quadro);
+  };
+  ['wheel', 'touchstart', 'keydown'].forEach(function(ev){ window.addEventListener(ev, pararViagem, {passive:true}); });
+  Array.prototype.forEach.call(document.querySelectorAll('a[href^="#"]'), function(a){
+    a.addEventListener('click', function(e){
+      var alvo = document.getElementById(a.getAttribute('href').slice(1));
+      if(!alvo || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      if(location.hash !== a.hash){ history.pushState(null, '', a.hash); }
+      if(!alvo.hasAttribute('tabindex')){ alvo.setAttribute('tabindex', '-1'); }
+      alvo.focus({preventScroll:true});
+      irPara(alvo);
+    });
+  });
+
+  /* link direto para uma seccao, por exemplo ibacportugal.pt/#agenda */
+  if(location.hash.length > 1){
+    var alvoInicial = document.getElementById(location.hash.slice(1));
+    if(alvoInicial){
+      window.addEventListener('load', function(){
+        setTimeout(function(){ window.scrollTo({top:destinoDe(alvoInicial), behavior:'instant'}); }, 60);
+      });
+    }
+  }
+
   /* seta para voltar ao topo, so no telemovel */
   var subir = document.getElementById('subir');
   var verSubir = function(){ subir.classList.toggle('a-vista', window.scrollY > 700); };
   verSubir(); window.addEventListener('scroll', verSubir, {passive:true});
   subir.addEventListener('click', function(){
-    window.scrollTo({top:0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    irPara(document.getElementById('inicio'));
   });
 
   /* menu movel */

@@ -33,7 +33,9 @@ img,svg{max-width:100%;display:block}
 a{color:inherit}
 h1,h2,h3,h4{margin:0;font-family:Archivo,Manrope,sans-serif;font-weight:500;line-height:.98;letter-spacing:-.02em;text-transform:uppercase}
 p{margin:0}
-section[id],main[id]{scroll-margin-top:92px}
+section[id],main[id]{scroll-margin-top:112px}
+#igreja,#agenda,#contactos{scroll-margin-top:calc(112px - var(--passo))}   /* estas tem espaco por cima do titulo */
+[tabindex="-1"]:focus{outline:none}
 .wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
 .saltar{position:absolute;left:-9999px;top:0;background:var(--tinta);color:#fff;padding:12px 18px;border-radius:0 0 var(--r-s) 0;z-index:99}
 .saltar:focus{left:0}
@@ -129,7 +131,7 @@ section[id],main[id]{scroll-margin-top:92px}
 .menu-movel{display:none;border-top:1px solid var(--linha);background:var(--areia)}
 .aberto .menu-movel{display:block}
 .menu-movel a{display:block;padding:15px 0;text-decoration:none;font-weight:600;border-bottom:1px solid var(--linha)}
-.menu-movel .btn{margin:18px 0 24px;width:100%;justify-content:center}
+.menu-movel .btn{display:flex;margin:18px 0 24px;padding:15px 20px;width:100%;justify-content:center;text-align:center;border-bottom:0}
 
 /* --- heroi --- */
 .heroi{position:relative;isolation:isolate;overflow:hidden;color:#fff;margin-top:-76px;
