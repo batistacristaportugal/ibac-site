@@ -59,7 +59,7 @@ Originais em `Fotos/` (ficheiros DSC, 12 a 18 MB cada). As versões web são ger
 | momentos/juninho-01 a 12 | galeria "Como foi", 488 KB no total |
 | video/heroi-grande, heroi-movel, capa | fundo do heroi |
 | sorriso-entrada, congregacao | colagem da secção "A Igreja" |
-| salao-luz, palavra-pulpito | secção "Novo por aqui" |
+| salao-luz, palavra-pulpito | secção "Sou visitante" |
 | oracao-abraco | secção "Servir" |
 | entrada-equipa | faixa "Guardámos-lhe um lugar" |
 | louvor-maos, ceia-maos, jovens-louvor | reserva |

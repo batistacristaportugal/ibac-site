@@ -450,10 +450,11 @@ section[id],main[id]{scroll-margin-top:112px}
 
 /* --- agenda --- */
 .agenda{margin-top:clamp(36px,4vw,56px);border-top:1px solid var(--linha)}
-.evento{display:grid;grid-template-columns:1.4fr 1fr auto;gap:20px;align-items:center;padding:24px 0;border-bottom:1px solid var(--linha);transition:padding-left .3s var(--mola)}
+.evento{display:grid;grid-template-columns:1.4fr 1fr 170px;gap:20px;align-items:center;padding:24px 0;border-bottom:1px solid var(--linha);transition:padding-left .3s var(--mola)}
 .evento:hover{padding-left:10px}
 .evento h3{font-size:clamp(1.1rem,1.7vw,1.45rem);font-weight:500;text-transform:uppercase;letter-spacing:-.015em}
 .evento .quando{font-weight:700;font-size:.96rem}
+.evento .pilula{justify-self:end}
 .pilula{display:inline-block;padding:5px 13px;border-radius:var(--r-p);font-size:.7rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap}
 .pilula.confirmar{background:var(--areia-2);color:var(--tinta-45)}
 .pilula.fixo{background:var(--carmim-claro);color:var(--carmim)}
