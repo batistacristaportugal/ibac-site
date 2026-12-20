@@ -178,5 +178,5 @@ Já preenchidos: `maps` (link curto do Google Maps), `mbway`, `iban` e o WhatsAp
 
 - Símbolo oficial em `simbolo.svg`, entra nas páginas pelo token `{{simbolo}}` e toma a cor do texto: preto na barra clara, branco sobre o vídeo e no rodapé. Dá uma volta completa ao passar o cursor, para acabar direito.
 - Depois de um ponto médio, o texto começa por maiúscula: "10h00 · Em direto".
-- Os departamentos passam sozinhos, quatro à vista no computador, um completo no telemóvel (dois no tablet), em ciclo e com setas. Usam o nome real do departamento, sem parênteses: IBAC Music, IBAC Kids, IBAC Jovem, Tempo de Maria (mulheres), Tenda de Davi (homens), Púlpitos, MOOV, Mídia e Marketing. Os cartões são quadrados e todos têm o nome à mesma altura e a mensagem por baixo.
+- Os departamentos passam sozinhos, quatro à vista no computador, um completo no telemóvel (dois no tablet), em ciclo e com setas. Usam o nome real do departamento, sem parênteses: IBAC Music, IBAC Kids, IBAC Jovem, Tempo de Maria (mulheres), Tenda de Davi (homens), Púlpitos, MOOV, Mídia e Marketing. Os cartões são quadrados no computador e retangulares, todos iguais, no telemóvel. Todos têm o nome à mesma altura e a mensagem por baixo.
 - No site não se escreve FAESP nem Lar Feliz: diz-se "curso de teologia" e "curso para casais". Intercessão e recepção fazem parte do MOOV.

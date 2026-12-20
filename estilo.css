@@ -525,9 +525,9 @@ section[id],main[id]{scroll-margin-top:92px}
 }
 @media (max-width:560px){
   .deps{--a-vista:1}
-  .deps .min{padding:28px}
-  .min .selo{width:46px;height:46px;font-size:1.05rem}
-  .min h3{font-size:1.5rem;margin-top:26px}
+  .deps .min{padding:24px;aspect-ratio:auto}          /* retangulares, todos com a altura do maior */
+  .min .selo{width:42px;height:42px;font-size:1rem}
+  .min h3{font-size:1.4rem;margin-top:18px}
   .min p,.min-acao{font-size:1.05rem}
   .colagem{grid-template-columns:1fr}
   .colagem .alta{grid-row:auto;aspect-ratio:4/3}
@@ -541,4 +541,12 @@ section[id],main[id]{scroll-margin-top:92px}
   .relogio{gap:14px}
   .som{right:8px;bottom:8px;padding:7px 12px 7px 9px;font-size:.72rem}
   .som svg{width:15px;height:15px}
+}
+
+/* telemoveis muito estreitos: o cartao do departamento continua retangular */
+@media (max-width:350px){
+  .deps .min{padding:20px}
+  .min .selo{width:36px;height:36px}
+  .min h3{font-size:1.25rem;margin-top:14px}
+  .min p,.min-acao{font-size:.92rem}
 }
