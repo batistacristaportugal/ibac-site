@@ -148,7 +148,7 @@ Estão todos no topo do `build_prod.py`, no dicionário `DADOS`. O build avisa n
 
 - `email`: `geral@ibacportugal.pt` é suposição, falta o email oficial.
 - O WhatsApp usa o número do MBWAY, +351 926 615 020, por suposição minha. Confirmar que é mesmo o número de contacto da igreja.
-- Na agenda ficam duas linhas marcadas "Por confirmar": Tenda de Davi e IBACanos. Falta saber o que são e quando acontecem.
+- A agenda só mostra o que tem dia e hora. Tenda de Davi e IBACanos entram quando houver horário.
 
 Já preenchidos: `maps` (link curto do Google Maps), `mbway`, `iban` e o WhatsApp.
 
