@@ -26,6 +26,25 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "Culto da Virada",
+  "description": "Culto de passagem de ano na IBAC, em Agualva-Cacém.",
+  "startDate": "2026-12-31T21:30:00+00:00",
+  "endDate": "2027-01-01T01:00:00+00:00",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "isAccessibleForFree": true,
+  "location": {
+    "@type": "Place",
+    "name": "IBAC · Igreja Batista Cristã Portugal",
+    "address": {"@type": "PostalAddress", "streetAddress": "Rua da Bela Vista 25, Armazém 3", "postalCode": "2735-184", "addressLocality": "Agualva-Cacém", "addressCountry": "PT"}
+  },
+  "organizer": {"@type": "Organization", "name": "IBAC Portugal", "url": "https://ibacportugal.pt/"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
   "@type": "Church",
   "name": "IBAC · Igreja Batista Cristã Portugal",
   "alternateName": "IBAC Portugal",
@@ -942,6 +961,12 @@ section[id],main[id]{scroll-margin-top:112px}
       <p class="rotulo revelar">Agenda</p>
       <h2 class="titulo revelar" style="margin-top:18px;max-width:16ch">Ao longo do <b class="carmim">mês</b>.</h2>
       <div class="agenda">
+        <!-- sai sozinho depois do culto (data-fim) -->
+        <article class="evento revelar" data-fim="2027-01-01T01:00:00+00:00">
+          <h3>Culto da Virada</h3>
+          <p class="quando">Quinta, 31 de dezembro · 21h30 · Na igreja</p>
+          <span class="pilula fixo">Evento especial</span>
+        </article>
         <article class="evento revelar">
           <h3>Culto da manhã</h3>
           <p class="quando">Domingo · 10h00<span class="aviso" data-fim="2026-12-27T18:30:00+00:00"> · Não há a 27 de dezembro</span></p>
