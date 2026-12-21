@@ -617,7 +617,6 @@ section[id],main[id]{scroll-margin-top:112px}
   .min p,.min-acao{font-size:1.05rem}
   .colagem{grid-template-columns:1fr}
   .colagem .alta{grid-row:auto;aspect-ratio:4/3}
-  .passos-fotos{flex-direction:column}
   .passo>button{grid-template-columns:46px 1fr 32px;padding:20px 0}
   .passo .painel p{padding:0 0 22px 46px}
   .linhas li{grid-template-columns:1fr;gap:4px}
@@ -628,6 +627,24 @@ section[id],main[id]{scroll-margin-top:112px}
   .relogio{gap:14px}
   .som{right:8px;bottom:8px;padding:7px 12px 7px 9px;font-size:.72rem}
   .som svg{width:15px;height:15px}
+  /* inicio no telemovel: o texto desce um pouco, sem o vazio escuro em baixo,
+     e os cartoes encostam ao video em vez de deixarem uma faixa clara */
+  .heroi{min-height:0;padding:132px 0 140px}
+  .heroi::after{height:72px}
+  .cartoes-heroi{margin-top:-22px}
+  /* os tres cartoes e as duas fotos do "Sou visitante" passam sozinhos, um de cada vez */
+  .mosaico,.passos-fotos{display:flex;flex-direction:row;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    margin:0;padding:8px 0 34px}
+  .mosaico::-webkit-scrollbar,.passos-fotos::-webkit-scrollbar{display:none}
+  .mosaico>.cartao,.passos-fotos>figure{flex:0 0 100%;scroll-snap-align:start}
+  .passos-fotos{padding-bottom:8px}
+  .passos-fotos .um,.passos-fotos .dois{aspect-ratio:4/3}
+  .cartao:hover{transform:none}
+}
+/* se o ecra alargar depois de abrir, as copias do ciclo nao aparecem na grelha */
+@media (min-width:561px){
+  .mosaico>[aria-hidden],.passos-fotos>[aria-hidden]{display:none}
 }
 
 /* telemoveis muito estreitos: o cartao do departamento continua retangular */
@@ -1551,6 +1568,13 @@ section[id],main[id]{scroll-margin-top:112px}
 
   var deps = document.getElementById('deps');
   if(deps){ ciclo(deps, deps.querySelector('.deps-faixa'), document.querySelectorAll('[data-dep]'), 4000); }
+
+  /* no telemovel, os cartoes do inicio e as fotos do "Sou visitante" tambem andam sozinhos */
+  if(window.matchMedia('(max-width:560px)').matches){
+    Array.prototype.forEach.call(document.querySelectorAll('.mosaico, .passos-fotos'), function(caixa){
+      ciclo(caixa, caixa, [], 4000);
+    });
+  }
 
   /* titulos, subtitulos e paragrafos entram todos com o mesmo gesto */
   var paraRevelar = 'main h2, main .rotulo, main .lede, main .citacao, main .corpo > p, main .cartaz-lede, main .linhas, main .redes, main .compromissos li';

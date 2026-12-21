@@ -984,6 +984,13 @@
   var deps = document.getElementById('deps');
   if(deps){ ciclo(deps, deps.querySelector('.deps-faixa'), document.querySelectorAll('[data-dep]'), 4000); }
 
+  /* no telemovel, os cartoes do inicio e as fotos do "Sou visitante" tambem andam sozinhos */
+  if(window.matchMedia('(max-width:560px)').matches){
+    Array.prototype.forEach.call(document.querySelectorAll('.mosaico, .passos-fotos'), function(caixa){
+      ciclo(caixa, caixa, [], 4000);
+    });
+  }
+
   /* titulos, subtitulos e paragrafos entram todos com o mesmo gesto */
   var paraRevelar = 'main h2, main .rotulo, main .lede, main .citacao, main .corpo > p, main .cartaz-lede, main .linhas, main .redes, main .compromissos li';
   Array.prototype.forEach.call(document.querySelectorAll(paraRevelar), function(el){
