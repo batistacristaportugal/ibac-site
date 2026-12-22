@@ -34,6 +34,7 @@ a{color:inherit}
 h1,h2,h3,h4{margin:0;font-family:Archivo,Manrope,sans-serif;font-weight:500;line-height:.98;letter-spacing:-.02em;text-transform:uppercase}
 p{margin:0}
 section[id],main[id]{scroll-margin-top:112px}
+#app{scroll-margin-top:76px}
 #igreja,#agenda,#contactos{scroll-margin-top:calc(112px - var(--passo))}   /* estas tem espaco por cima do titulo */
 [tabindex="-1"]:focus{outline:none}
 .wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
@@ -120,7 +121,8 @@ section[id],main[id]{scroll-margin-top:112px}
 .nav a,.hamburguer i,.hamburguer i::before,.hamburguer i::after,.hamburguer{transition:color .3s ease,background .3s ease,border-color .3s ease}
 .nav a:hover::after,.nav a.ativo::after{transform:scaleX(1)}
 .nav a.ativo{color:var(--carmim)}
-.topo .btn{padding:11px 20px;font-size:.87rem}
+.topo .btn{padding:11px 20px;font-size:.87rem;flex:none;white-space:nowrap}
+@media (max-width:1260px){.nav a{padding-inline:8px;font-size:.84rem}.nav a::after{left:8px;right:8px}.topo .btn{padding-inline:16px}}
 .hamburguer{display:none;width:44px;height:44px;border:1px solid var(--linha);border-radius:var(--r-p);background:transparent;align-items:center;justify-content:center;margin-left:auto;cursor:pointer}
 .hamburguer i{display:block;width:17px;height:1.7px;background:var(--tinta);position:relative;transition:.25s}
 .hamburguer i::before,.hamburguer i::after{content:"";position:absolute;left:0;width:17px;height:1.7px;background:var(--tinta);transition:.25s}
@@ -504,6 +506,40 @@ section[id],main[id]{scroll-margin-top:112px}
 .rodape .lema{margin-top:20px;font-size:.95rem;max-width:34ch;color:rgba(255,255,255,.6)}
 .rodape-baixo{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding-top:26px;font-size:.82rem;color:rgba(255,255,255,.4)}
 
+#app:focus{border-radius:0}
+/* --- a app: video em ciclo de ponta a ponta, com o texto ao lado --- */
+.aplicacao{position:relative;overflow:hidden;margin-top:var(--passo);background:#141414;color:#fff;aspect-ratio:1920/900;width:100%}
+.aplicacao>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%;display:block}
+.aplicacao .wrap{position:absolute;inset:0;margin-inline:auto;display:flex;align-items:center;pointer-events:none}
+.app-texto{width:44%;max-width:560px;pointer-events:auto;transition:color .3s ease .28s}
+.aplicacao.claro .app-texto{color:var(--tinta)}
+.app-texto h2{font-family:Manrope,sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.3;opacity:.72}
+.app-escolha{display:inline-flex;gap:3px;margin-top:clamp(12px,1.3vw,18px);padding:3px;border:1px solid currentColor;border-radius:var(--r-p)}
+.app-escolha button{font:inherit;font-size:.88rem;font-weight:700;line-height:1;min-height:38px;padding:0 18px;border:0;border-radius:var(--r-p);background:none;color:inherit;cursor:pointer;transition:background .3s ease,color .3s ease}
+.app-escolha [aria-pressed=true]{background:#fff;color:var(--tinta)}
+.aplicacao.claro .app-escolha [aria-pressed=true]{background:var(--tinta);color:#fff}
+.so-android,.aplicacao.android .so-iphone{display:none}
+.aplicacao.android .so-android{display:inline}
+.app-passos{list-style:none;margin:clamp(14px,1.8vw,26px) 0 0;padding:0;display:grid}
+.app-passos li{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s}
+.app-passos li.activo{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease .32s,transform .6s var(--mola) .32s,visibility 0s linear .32s}
+.app-selo{display:inline-block;border:1px solid currentColor;border-radius:var(--r-p);padding:5px 14px;font-size:.8rem;font-weight:700;line-height:1.4}
+.app-passos h3{font-size:clamp(1.8rem,3.9vw,4rem);line-height:1.02;margin-top:clamp(12px,1.4vw,20px)}
+.app-frase{margin-top:clamp(10px,1.3vw,20px);font-size:clamp(1rem,1.35vw,1.3rem);line-height:1.5;max-width:34ch}
+.app-marcas{display:flex;align-items:center;gap:5px;margin-top:clamp(14px,2vw,30px)}
+.app-marcas [data-ir]{flex:1;height:26px;padding:0;border:0;background:none;cursor:pointer;color:inherit;position:relative}
+.app-marcas [data-ir]::before,.app-marcas i{content:"";position:absolute;left:0;right:0;top:11px;height:4px;border-radius:2px;background:currentColor}
+.app-marcas [data-ir]::before{opacity:.28}
+.app-marcas [data-ir]:hover::before{opacity:.55}
+.app-marcas i{transform:scaleX(0);transform-origin:0 50%}
+.app-pausa{flex:none;width:44px;height:44px;margin-left:10px;border-radius:50%;border:1px solid currentColor;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
+.app-pausa svg{width:18px;height:18px}
+.app-pausa .t,.aplicacao.parado .app-pausa .p{display:none}
+.aplicacao.parado .app-pausa .t{display:block}
+.app-abrir{margin-top:clamp(12px,1.6vw,24px);background:#fff;color:var(--tinta);transition:transform .22s var(--mola),background .3s ease .28s,color .3s ease .28s}
+.aplicacao.claro .app-abrir{background:var(--tinta);color:#fff}
+.aplicacao :focus-visible{outline-color:currentColor}
+
 /* --- adaptativo --- */
 @media (max-width:1100px){
   .nav,.topo>.wrap>.btn{display:none}
@@ -584,3 +620,34 @@ section[id],main[id]{scroll-margin-top:112px}
   .min p,.min-acao{font-size:.92rem}
   .acoes .btn{padding:14px 10px;font-size:.88rem}
 }
+
+/* tablet: a faixa e mais baixa, o texto encolhe para nao tocar nos telemoveis */
+@media (min-width:701px) and (max-width:1000px){
+  .app-texto{width:43%}
+  .app-texto h2{font-size:.68rem}
+  .app-escolha{margin-top:7px}
+  .app-escolha button{min-height:28px;padding:0 14px;font-size:.78rem}
+  .app-passos{margin-top:8px}
+  .app-selo{padding:2px 11px;font-size:.72rem}
+  .app-passos h3{font-size:clamp(1.25rem,2.9vw,1.9rem);margin-top:9px}
+  .app-frase{font-size:.9rem;margin-top:7px;line-height:1.4}
+  .app-marcas{margin-top:6px;gap:3px}
+  .app-abrir{margin-top:6px;padding:10px 20px;font-size:.86rem}
+}
+/* no telemovel a app aparece ao alto: texto em cima, telemovel por baixo e o botao a seguir a faixa */
+@media (max-width:700px){
+  .aplicacao{aspect-ratio:auto;min-height:0;overflow:visible;margin-bottom:96px}
+  .aplicacao::before{content:"";display:block;padding-top:181.481%}
+  .aplicacao .wrap{align-items:flex-start;padding-top:4.6vw}
+  .app-texto{width:100%;max-width:none}
+  .app-texto h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}   /* lido pelos leitores de ecra; o espaco e da escolha */
+  .app-escolha{margin-top:0}
+  .app-passos{margin-top:3.2vw}
+  .app-selo{padding:3px 12px;font-size:.74rem}
+  .app-passos h3{font-size:clamp(1.45rem,7vw,2.6rem);margin-top:2.4vw}
+  .app-frase{font-size:clamp(.9rem,4vw,1.2rem);margin-top:1.8vw;line-height:1.42;max-width:38ch}
+  .app-marcas{margin-top:1vw}
+  .app-pausa{position:absolute;right:var(--gutter);top:4.6vw;margin:0}
+  .app-abrir,.aplicacao.claro .app-abrir{position:absolute;left:var(--gutter);right:var(--gutter);top:calc(100% + 20px);margin:0;justify-content:center;background:var(--carmim);color:#fff}
+}
+

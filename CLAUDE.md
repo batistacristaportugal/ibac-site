@@ -182,3 +182,12 @@ Já preenchidos: `maps` (link curto do Google Maps), `mbway`, `iban` e o WhatsAp
 - No site não se escreve FAESP nem Lar Feliz: diz-se "curso de teologia" e "curso para casais". Intercessão e recepção fazem parte do MOOV.
 - Textos em português de Portugal, com a ortografia atual: receção, formação (nunca "treinamento"), "participar em". Mídia e Marketing é o nome do departamento e fica assim.
 - Ao clicar no menu, o título de cada secção para sempre a 112px do topo (`irPara`, no JavaScript).
+
+## 13. Secção "A app da IBAC" (`#app`)
+
+- Faixa de ponta a ponta, entre "Servir" e a agenda, com um vídeo em ciclo de 59 segundos e o texto por cima em HTML.
+- Vídeos em `assets/video/`: iPhone em `app-grande.mp4` (1920x900) e `app-movel.mp4` (810x1470, até 700px de largura); Android em `app-android-grande.mp4` e `app-android-movel.mp4`, com os mesmos tempos. A escolha iPhone ou Android faz-se nos botões `data-tel` e quem abre num Android vê logo a versão Android. No texto, o que muda está em `.so-iphone` e `.so-android`. Só se descarregam quando a pessoa se aproxima da secção.
+- Cada passo do texto tem em `data-ini` o segundo do vídeo em que começa. Mudando os tempos do vídeo, mudam-se estes.
+- O vídeo é feito fora deste repositório, em `escala-midia/apresentacao/fontes-site` (`captar.mjs`, `filme.html`, `filmar.mjs`, `juntar.swift`).
+- Os ecrãs não mostram eventos com data nem nomes de professores, e os cursos aparecem como "Teologia" e "Curso para casais". Da área reservada só se mostra a página de entrada, nunca o que está lá dentro (decisão de 22 de dezembro de 2026).
+- Para testar localmente é preciso um servidor que aceite pedidos parciais (Range); o `python3 -m http.server` não deixa saltar no vídeo.

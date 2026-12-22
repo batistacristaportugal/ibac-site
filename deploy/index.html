@@ -105,6 +105,7 @@ a{color:inherit}
 h1,h2,h3,h4{margin:0;font-family:Archivo,Manrope,sans-serif;font-weight:500;line-height:.98;letter-spacing:-.02em;text-transform:uppercase}
 p{margin:0}
 section[id],main[id]{scroll-margin-top:112px}
+#app{scroll-margin-top:76px}
 #igreja,#agenda,#contactos{scroll-margin-top:calc(112px - var(--passo))}   /* estas tem espaco por cima do titulo */
 [tabindex="-1"]:focus{outline:none}
 .wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
@@ -191,7 +192,8 @@ section[id],main[id]{scroll-margin-top:112px}
 .nav a,.hamburguer i,.hamburguer i::before,.hamburguer i::after,.hamburguer{transition:color .3s ease,background .3s ease,border-color .3s ease}
 .nav a:hover::after,.nav a.ativo::after{transform:scaleX(1)}
 .nav a.ativo{color:var(--carmim)}
-.topo .btn{padding:11px 20px;font-size:.87rem}
+.topo .btn{padding:11px 20px;font-size:.87rem;flex:none;white-space:nowrap}
+@media (max-width:1260px){.nav a{padding-inline:8px;font-size:.84rem}.nav a::after{left:8px;right:8px}.topo .btn{padding-inline:16px}}
 .hamburguer{display:none;width:44px;height:44px;border:1px solid var(--linha);border-radius:var(--r-p);background:transparent;align-items:center;justify-content:center;margin-left:auto;cursor:pointer}
 .hamburguer i{display:block;width:17px;height:1.7px;background:var(--tinta);position:relative;transition:.25s}
 .hamburguer i::before,.hamburguer i::after{content:"";position:absolute;left:0;width:17px;height:1.7px;background:var(--tinta);transition:.25s}
@@ -575,6 +577,40 @@ section[id],main[id]{scroll-margin-top:112px}
 .rodape .lema{margin-top:20px;font-size:.95rem;max-width:34ch;color:rgba(255,255,255,.6)}
 .rodape-baixo{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding-top:26px;font-size:.82rem;color:rgba(255,255,255,.4)}
 
+#app:focus{border-radius:0}
+/* --- a app: video em ciclo de ponta a ponta, com o texto ao lado --- */
+.aplicacao{position:relative;overflow:hidden;margin-top:var(--passo);background:#141414;color:#fff;aspect-ratio:1920/900;width:100%}
+.aplicacao>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%;display:block}
+.aplicacao .wrap{position:absolute;inset:0;margin-inline:auto;display:flex;align-items:center;pointer-events:none}
+.app-texto{width:44%;max-width:560px;pointer-events:auto;transition:color .3s ease .28s}
+.aplicacao.claro .app-texto{color:var(--tinta)}
+.app-texto h2{font-family:Manrope,sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.3;opacity:.72}
+.app-escolha{display:inline-flex;gap:3px;margin-top:clamp(12px,1.3vw,18px);padding:3px;border:1px solid currentColor;border-radius:var(--r-p)}
+.app-escolha button{font:inherit;font-size:.88rem;font-weight:700;line-height:1;min-height:38px;padding:0 18px;border:0;border-radius:var(--r-p);background:none;color:inherit;cursor:pointer;transition:background .3s ease,color .3s ease}
+.app-escolha [aria-pressed=true]{background:#fff;color:var(--tinta)}
+.aplicacao.claro .app-escolha [aria-pressed=true]{background:var(--tinta);color:#fff}
+.so-android,.aplicacao.android .so-iphone{display:none}
+.aplicacao.android .so-android{display:inline}
+.app-passos{list-style:none;margin:clamp(14px,1.8vw,26px) 0 0;padding:0;display:grid}
+.app-passos li{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s}
+.app-passos li.activo{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease .32s,transform .6s var(--mola) .32s,visibility 0s linear .32s}
+.app-selo{display:inline-block;border:1px solid currentColor;border-radius:var(--r-p);padding:5px 14px;font-size:.8rem;font-weight:700;line-height:1.4}
+.app-passos h3{font-size:clamp(1.8rem,3.9vw,4rem);line-height:1.02;margin-top:clamp(12px,1.4vw,20px)}
+.app-frase{margin-top:clamp(10px,1.3vw,20px);font-size:clamp(1rem,1.35vw,1.3rem);line-height:1.5;max-width:34ch}
+.app-marcas{display:flex;align-items:center;gap:5px;margin-top:clamp(14px,2vw,30px)}
+.app-marcas [data-ir]{flex:1;height:26px;padding:0;border:0;background:none;cursor:pointer;color:inherit;position:relative}
+.app-marcas [data-ir]::before,.app-marcas i{content:"";position:absolute;left:0;right:0;top:11px;height:4px;border-radius:2px;background:currentColor}
+.app-marcas [data-ir]::before{opacity:.28}
+.app-marcas [data-ir]:hover::before{opacity:.55}
+.app-marcas i{transform:scaleX(0);transform-origin:0 50%}
+.app-pausa{flex:none;width:44px;height:44px;margin-left:10px;border-radius:50%;border:1px solid currentColor;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
+.app-pausa svg{width:18px;height:18px}
+.app-pausa .t,.aplicacao.parado .app-pausa .p{display:none}
+.aplicacao.parado .app-pausa .t{display:block}
+.app-abrir{margin-top:clamp(12px,1.6vw,24px);background:#fff;color:var(--tinta);transition:transform .22s var(--mola),background .3s ease .28s,color .3s ease .28s}
+.aplicacao.claro .app-abrir{background:var(--tinta);color:#fff}
+.aplicacao :focus-visible{outline-color:currentColor}
+
 /* --- adaptativo --- */
 @media (max-width:1100px){
   .nav,.topo>.wrap>.btn{display:none}
@@ -655,6 +691,36 @@ section[id],main[id]{scroll-margin-top:112px}
   .min p,.min-acao{font-size:.92rem}
   .acoes .btn{padding:14px 10px;font-size:.88rem}
 }
+
+/* tablet: a faixa e mais baixa, o texto encolhe para nao tocar nos telemoveis */
+@media (min-width:701px) and (max-width:1000px){
+  .app-texto{width:43%}
+  .app-texto h2{font-size:.68rem}
+  .app-escolha{margin-top:7px}
+  .app-escolha button{min-height:28px;padding:0 14px;font-size:.78rem}
+  .app-passos{margin-top:8px}
+  .app-selo{padding:2px 11px;font-size:.72rem}
+  .app-passos h3{font-size:clamp(1.25rem,2.9vw,1.9rem);margin-top:9px}
+  .app-frase{font-size:.9rem;margin-top:7px;line-height:1.4}
+  .app-marcas{margin-top:6px;gap:3px}
+  .app-abrir{margin-top:6px;padding:10px 20px;font-size:.86rem}
+}
+/* no telemovel a app aparece ao alto: texto em cima, telemovel por baixo e o botao a seguir a faixa */
+@media (max-width:700px){
+  .aplicacao{aspect-ratio:auto;min-height:0;overflow:visible;margin-bottom:96px}
+  .aplicacao::before{content:"";display:block;padding-top:181.481%}
+  .aplicacao .wrap{align-items:flex-start;padding-top:4.6vw}
+  .app-texto{width:100%;max-width:none}
+  .app-texto h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}   /* lido pelos leitores de ecra; o espaco e da escolha */
+  .app-escolha{margin-top:0}
+  .app-passos{margin-top:3.2vw}
+  .app-selo{padding:3px 12px;font-size:.74rem}
+  .app-passos h3{font-size:clamp(1.45rem,7vw,2.6rem);margin-top:2.4vw}
+  .app-frase{font-size:clamp(.9rem,4vw,1.2rem);margin-top:1.8vw;line-height:1.42;max-width:38ch}
+  .app-marcas{margin-top:1vw}
+  .app-pausa{position:absolute;right:var(--gutter);top:4.6vw;margin:0}
+  .app-abrir,.aplicacao.claro .app-abrir{position:absolute;left:var(--gutter);right:var(--gutter);top:calc(100% + 20px);margin:0;justify-content:center;background:var(--carmim);color:#fff}
+}
 </style>
 </head>
 <body>
@@ -670,6 +736,7 @@ section[id],main[id]{scroll-margin-top:112px}
       <a href="#igreja">A Igreja</a>
       <a href="#novo">Sou visitante</a>
       <a href="#departamentos">Departamentos</a>
+      <a href="#app">Nossa App</a>
       <a href="#agenda">Agenda</a>
       <a href="#dizimos">Dízimos</a>
       <a href="#contactos">Contactos</a>
@@ -682,6 +749,7 @@ section[id],main[id]{scroll-margin-top:112px}
       <a href="#igreja">A Igreja</a>
       <a href="#novo">Sou visitante</a>
       <a href="#departamentos">Departamentos</a>
+      <a href="#app">Nossa App</a>
       <a href="#agenda">Agenda</a>
       <a href="#dizimos">Dízimos</a>
       <a href="#contactos">Contactos</a>
@@ -972,6 +1040,53 @@ section[id],main[id]{scroll-margin-top:112px}
     </div>
   </section>
 
+  <!-- ============ A APP ============
+       Video em ciclo, de ponta a ponta, com o texto por cima em HTML. Cada passo do texto
+       tem em data-ini o segundo do video em que comeca. O video e feito em
+       escala-midia/apresentacao/fontes-site: mudando la os tempos, mudam-se aqui. -->
+  <section class="aplicacao" id="app" aria-labelledby="t-app">
+    <video id="video-app" poster="assets/video/app-capa.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"
+           data-iphone-grande="assets/video/app-grande.mp4" data-iphone-movel="assets/video/app-movel.mp4"
+           data-iphone-grande-capa="assets/video/app-capa.webp" data-iphone-movel-capa="assets/video/app-capa-movel.webp"
+           data-android-grande="assets/video/app-android-grande.mp4" data-android-movel="assets/video/app-android-movel.mp4"
+           data-android-grande-capa="assets/video/app-android-capa.webp" data-android-movel-capa="assets/video/app-android-capa-movel.webp"></video>
+    <div class="wrap">
+      <div class="app-texto">
+        <h2 id="t-app">A app da IBAC</h2>
+        <div class="app-escolha" role="group" aria-label="Que telemóvel tem?">
+          <button type="button" data-tel="iphone" aria-pressed="true">iPhone</button>
+          <button type="button" data-tel="android" aria-pressed="false">Android</button>
+        </div>
+        <ol class="app-passos">
+          <li data-ini="0" class="activo"><p class="app-selo">Passo 1 de 4</p><h3><span class="so-iphone">Abra o Safari</span><span class="so-android">Abra o Chrome</span></h3><p class="app-frase">No browser do telemóvel, escreva <b>app.ibacportugal.pt</b>.</p></li>
+          <li data-ini="5.3"><p class="app-selo">Passo 2 de 4</p><h3><span class="so-iphone">Toque em Partilhar</span><span class="so-android">Toque nos três pontos</span></h3><p class="app-frase"><span class="so-iphone">É o quadrado com a seta para cima.</span><span class="so-android">O menu <b>⋮</b> fica em cima, à direita do endereço.</span></p></li>
+          <li data-ini="9.4"><p class="app-selo">Passo 3 de 4</p><h3>Adicionar ao ecrã principal</h3><p class="app-frase"><span class="so-iphone">Desça a lista até encontrar esta opção e toque nela.</span><span class="so-android">Desça o menu e toque aqui. Pode também chamar-se <b>Instalar app</b>.</span></p></li>
+          <li data-ini="13.5"><p class="app-selo">Passo 4 de 4</p><h3><span class="so-iphone">Confirme em Adicionar</span><span class="so-android">Confirme em Instalar</span></h3><p class="app-frase">O símbolo da IBAC fica guardado no seu telemóvel, junto das outras aplicações.</p></li>
+          <li data-ini="17.2"><p class="app-selo">Já está</p><h3>Toque e entre</h3><p class="app-frase">A app abre logo, sem precisar de conta nem de senha.</p></li>
+          <li data-ini="23.4"><p class="app-selo">Para toda a igreja</p><h3>Início e agenda</h3><p class="app-frase">Os cultos, os encontros da semana e os eventos, sempre atualizados.</p></li>
+          <li data-ini="30.9" data-escuro><p class="app-selo">Para toda a igreja</p><h3>Bíblia e devocional</h3><p class="app-frase">A Bíblia completa e, a partir de 1 de janeiro, um devocional novo todos os dias.</p></li>
+          <li data-ini="38.9"><p class="app-selo">Para toda a igreja</p><h3>Cursos e departamentos</h3><p class="app-frase">Os cursos de teologia e para casais, e o que se passa em cada departamento.</p></li>
+          <li data-ini="46.4" data-escuro><p class="app-selo">Para toda a igreja</p><h3>Contribuições</h3><p class="app-frase">Dízimos e ofertas, por MB WAY ou por transferência.</p></li>
+          <li data-ini="51.9"><p class="app-selo">Área reservada</p><h3>Só para membros e alunos</h3><p class="app-frase">Somente para membros da igreja ou alunos dos cursos, com utilizador e senha.</p></li>
+        </ol>
+        <div class="app-marcas" role="group" aria-label="Partes do vídeo">
+          <button type="button" data-ir="0" aria-label="Ver o passo 1"><i></i></button>
+          <button type="button" data-ir="5.3" aria-label="Ver o passo 2"><i></i></button>
+          <button type="button" data-ir="9.4" aria-label="Ver o passo 3"><i></i></button>
+          <button type="button" data-ir="13.5" aria-label="Ver o passo 4"><i></i></button>
+          <button type="button" data-ir="17.2" aria-label="Ver: Toque e entre"><i></i></button>
+          <button type="button" data-ir="23.4" aria-label="Ver: Início e agenda"><i></i></button>
+          <button type="button" data-ir="30.9" aria-label="Ver: Bíblia e devocional"><i></i></button>
+          <button type="button" data-ir="38.9" aria-label="Ver: Cursos e departamentos"><i></i></button>
+          <button type="button" data-ir="46.4" aria-label="Ver: Contribuições"><i></i></button>
+          <button type="button" data-ir="51.9" aria-label="Ver: Área reservada"><i></i></button>
+          <button class="app-pausa" id="app-pausa" type="button" aria-label="Parar o vídeo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="p" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="t" d="M8 5l11 7-11 7z"/></svg></button>
+        </div>
+        <a class="btn app-abrir" href="https://app.ibacportugal.pt" target="_blank" rel="noopener"><span>Abrir a app</span> <span class="seta" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ AGENDA ============ -->
   <section class="seccao" id="agenda">
     <div class="wrap">
@@ -1107,6 +1222,7 @@ section[id],main[id]{scroll-margin-top:112px}
           <li><a href="#igreja">A Igreja</a></li>
           <li><a href="#novo">Sou visitante</a></li>
           <li><a href="#departamentos">Departamentos</a></li>
+          <li><a href="#app">Nossa App</a></li>
           <li><a href="#agenda">Agenda</a></li>
           <li><a href="#dizimos">Dízimos e ofertas</a></li>
         </ul>
@@ -1170,6 +1286,99 @@ section[id],main[id]{scroll-margin-top:112px}
     }
   }
 
+  /* ================= A APP =================
+     O video so se descarrega quando a pessoa se aproxima. O texto segue o tempo do video. */
+  var videoApp = document.getElementById('video-app');
+  if(videoApp){
+    var secApp = document.getElementById('app'), botaoPausa = document.getElementById('app-pausa');
+    var passosApp = Array.prototype.slice.call(secApp.querySelectorAll('.app-passos li'));
+    var marcasApp = Array.prototype.slice.call(secApp.querySelectorAll('[data-ir]'));
+    var iniApp = passosApp.map(function(p){ return +p.getAttribute('data-ini'); });
+    var larguraApp = window.matchMedia('(max-width:700px)'), altoApp = larguraApp.matches, paradoApp = semMovimento, vistoApp = false, passoApp = 0;
+    var telApp = 'iphone';
+    var ficheiroApp = function(){ return 'data-' + telApp + '-' + (altoApp ? 'movel' : 'grande'); };
+    /* troca os passos e o video entre iPhone e Android; os tempos dos dois videos sao os mesmos */
+    var escolherTel = function(t){
+      telApp = t;
+      secApp.classList.toggle('android', t === 'android');
+      Array.prototype.forEach.call(secApp.querySelectorAll('[data-tel]'), function(b){
+        b.setAttribute('aria-pressed', b.getAttribute('data-tel') === t ? 'true' : 'false');
+      });
+      videoApp.poster = videoApp.getAttribute(ficheiroApp() + '-capa');
+    };
+    escolherTel(/Android/i.test(navigator.userAgent) ? 'android' : 'iphone');
+    var carregarApp = function(){
+      if(videoApp.src) return;
+      videoApp.muted = true; videoApp.setAttribute('muted', '');
+      videoApp.preload = 'auto';
+      videoApp.src = videoApp.getAttribute(ficheiroApp());
+    };
+    var andarApp = function(){
+      if(paradoApp || !vistoApp || document.hidden){ videoApp.pause(); return; }
+      carregarApp();
+      var pr = videoApp.play(); if(pr && pr.catch){ pr.catch(function(){}); }
+    };
+    var acertarApp = function(){
+      var t = videoApp.currentTime, fim = 58.4, i = 0;
+      for(var k = 0; k < iniApp.length; k++){ if(t + .12 >= iniApp[k]){ i = k; } }
+      if(t + .12 >= fim){ i = 0; }   /* a volta ao principio ja faz parte do video */
+      if(i !== passoApp){
+        passosApp[passoApp].classList.remove('activo'); passosApp[i].classList.add('activo'); passoApp = i;
+        secApp.classList.toggle('claro', passosApp[i].hasAttribute('data-escuro'));
+      }
+      marcasApp.forEach(function(m, k){
+        var ate = k + 1 < iniApp.length ? iniApp[k + 1] : fim;
+        m.firstChild.style.transform = 'scaleX(' + Math.max(0, Math.min(1, (t - iniApp[k]) / (ate - iniApp[k]))) + ')';
+      });
+    };
+    var quadroApp = function(){ acertarApp(); if(!videoApp.paused){ requestAnimationFrame(quadroApp); } };
+    var estadoApp = function(){
+      secApp.classList.toggle('parado', videoApp.paused);
+      botaoPausa.setAttribute('aria-label', videoApp.paused ? 'Pôr o vídeo a andar' : 'Parar o vídeo');
+    };
+    videoApp.addEventListener('play', function(){ estadoApp(); requestAnimationFrame(quadroApp); });
+    videoApp.addEventListener('pause', estadoApp);
+    videoApp.addEventListener('seeked', acertarApp);
+    botaoPausa.addEventListener('click', function(){ paradoApp = !videoApp.paused; vistoApp = true; andarApp(); });
+    marcasApp.forEach(function(m){
+      m.addEventListener('click', function(){
+        var t = +m.getAttribute('data-ir') + .01;
+        carregarApp();
+        if(videoApp.readyState){ videoApp.currentTime = t; }
+        else { videoApp.addEventListener('loadedmetadata', function(){ videoApp.currentTime = t; }, {once:true}); }
+      });
+    });
+    Array.prototype.forEach.call(secApp.querySelectorAll('[data-tel]'), function(b){
+      b.addEventListener('click', function(){
+        if(b.getAttribute('data-tel') === telApp) return;
+        escolherTel(b.getAttribute('data-tel'));
+        videoApp.removeAttribute('src'); videoApp.load();       /* recomeca no passo 1 */
+        carregarApp(); acertarApp(); andarApp();
+      });
+    });
+    /* a janela pode abrir estreita e alargar depois (ou o telemovel rodar): troca para o video certo,
+       no mesmo segundo. Sem isto o video ao alto ficava esticado por tras do texto. */
+    var aoMudarLargura = function(){
+      if(altoApp === larguraApp.matches) return;
+      altoApp = larguraApp.matches;
+      videoApp.poster = videoApp.getAttribute(ficheiroApp() + '-capa');
+      if(!videoApp.src) return;
+      var t = videoApp.currentTime;
+      videoApp.removeAttribute('src'); videoApp.load();
+      videoApp.addEventListener('loadedmetadata', function(){ videoApp.currentTime = t; }, {once:true});
+      carregarApp(); andarApp();
+    };
+    if(larguraApp.addEventListener){ larguraApp.addEventListener('change', aoMudarLargura); } else { larguraApp.addListener(aoMudarLargura); }
+    document.addEventListener('visibilitychange', andarApp);
+    estadoApp();
+    if('IntersectionObserver' in window){
+      if(!semMovimento){
+        new IntersectionObserver(function(e, o){ if(e[0].isIntersecting){ carregarApp(); o.disconnect(); } }, {rootMargin:'500px 0px'}).observe(secApp);
+      }
+      new IntersectionObserver(function(e){ vistoApp = e[e.length - 1].isIntersecting; andarApp(); }, {threshold:.25}).observe(secApp);
+    } else { vistoApp = true; andarApp(); }
+  }
+
   /* barra transparente enquanto o video passa, clara depois */
   var heroi = document.querySelector('.heroi');
   var aoRolar = function(){
@@ -1192,7 +1401,8 @@ section[id],main[id]{scroll-margin-top:112px}
   var pararViagem = function(){ if(viagem){ cancelAnimationFrame(viagem); viagem = 0; } };
   var destinoDe = function(alvo){
     if(alvo.id === 'inicio') return 0;
-    var y = alvo.getBoundingClientRect().top + window.scrollY + parseFloat(getComputedStyle(alvo).paddingTop) - FOLGA_TITULO;
+    var y = alvo.getBoundingClientRect().top + window.scrollY + parseFloat(getComputedStyle(alvo).paddingTop)
+      - (alvo.id === 'app' ? 76 : FOLGA_TITULO);      /* a faixa da app encosta a barra */
     return Math.max(0, Math.min(y, document.documentElement.scrollHeight - window.innerHeight));
   };
   var irPara = function(alvo){
@@ -1653,7 +1863,7 @@ section[id],main[id]{scroll-margin-top:112px}
   }
 
   /* link ativo no menu */
-  var seccoes = ['igreja','novo','departamentos','agenda','dizimos','contactos'];
+  var seccoes = ['igreja','novo','departamentos','app','agenda','dizimos','contactos'];
   var links = {};
   seccoes.forEach(function(id){ links[id] = document.querySelector('.nav a[href="#'+id+'"]'); });
   if('IntersectionObserver' in window){
